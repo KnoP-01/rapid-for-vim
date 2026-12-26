@@ -203,7 +203,7 @@ have any questions.
 [6]: https://github.com/KnoP-01/rapid-for-vim/blob/master/doc/rapid.txt#L221
 [7]: https://github.com/tpope/vim-commentary
 [8]: https://www.vim.org/scripts/script.php?script_id=39
-[9]: https://one.robotics.abb.com/de/c/robots
+[9]: https://one.robotics.abb.com/en/c/robots
 [10]: https://www.vim.org/
 [11]: https://github.com/andymass/vim-matchup
 [12]: https://github.com/tpope/vim-endwise
