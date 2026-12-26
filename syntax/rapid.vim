@@ -2,7 +2,7 @@
 " Language: ABB Rapid Command
 " Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
 " Version: 2.3.0
-" Last Change: 28. Oct 2025
+" Last Change: 26. Dec 2026
 " Credits: Thanks for beta testing to Thomas Baginski
 "
 " Suggestions of improvement are very welcome. Please email me!
@@ -35,7 +35,7 @@ endif
 let s:keepcpo= &cpo
 set cpo&vim
 
-" if colorscheme is tortus rapidNoHighLink defaults to 1
+" if colorscheme is tortus rapidGroupName defaults to 1
 if (get(g:,'colors_name'," ")=="tortus" || get(g:,'colors_name'," ")=="tortusless")
       \&& !exists("g:rapidGroupName")
   let g:rapidGroupName=1
