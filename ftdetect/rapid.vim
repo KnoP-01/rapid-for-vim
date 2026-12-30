@@ -12,12 +12,18 @@ set cpo&vim
 " These extensions are always RAPID, no need for further checks
 au! BufNewFile,BufRead *.modx\c,*.sysx\c setf rapid
 
-" Change default autocmd
-" Make sure to catch both *.ext and *.ext\c...
+" Remove Vim's default autocmds. au! only removes autocmds with the very same
+" pattern, so *.ext\c would not remove *.ext, *.Ext or *.EXT.
+au! BufNewFile,BufRead *.prg,*.Prg,*.PRG
+au! BufNewFile,BufRead *.mod,*.Mod,*.MOD
+au! BufNewFile,BufRead *.sys,*.Sys,*.SYS
+au! BufNewFile,BufRead *.cfg,*.Cfg,*.CFG
+
+
 " No augroup! see :h ftdetect
-au! BufNewFile *.prg,*.Prg,*.PRG,*.prg\c
+au! BufNewFile *.prg\c
       \  setf rapid
-au! BufRead *.prg,*.Prg,*.PRG,*.prg\c
+au! BufRead *.prg\c
       \  if s:IsRapid()
       \|   setf rapid
       \| elseif exists("g:filetype_prg")
@@ -43,7 +49,7 @@ au! BufRead *.mod\c
       \| endif
 au! BufNewFile *.sys\c
       \  setf rapid 
-au! BufRead ,*.sys\c
+au! BufRead *.sys\c
       \  if s:IsRapid()
       \|   setf rapid 
       \| elseif exists("g:filetype_sys")
@@ -51,9 +57,9 @@ au! BufRead ,*.sys\c
       \| else 
       \|   setf dosbatch 
       \| endif
-au! BufNewFile *.cfg,*.Cfg,*.CFG,*.cfg\c
+au! BufNewFile *.cfg\c
       \  setf rapid
-au! BufRead *.cfg,*.Cfg,*.CFG,*.cfg\c
+au! BufRead *.cfg\c
       \  if s:IsRapid("cfg")
       \|   call <SID>RapidSetfAndCorrEOL() 
       \| elseif exists("g:filetype_cfg")
