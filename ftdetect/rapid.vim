@@ -2,12 +2,15 @@
 " Language: ABB Rapid Command
 " Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
 " Version: 2.2.7
-" Last Change: 14. May 2025
+" Last Change: 31. Dec 2026
 " Credits:
 "
 
 let s:keepcpo = &cpo
 set cpo&vim
+
+" These extensions are always RAPID, no need for further checks
+au! BufNewFile,BufRead *.modx\c,*.sysx\c setf rapid
 
 " Change default autocmd
 " Make sure to catch both *.ext and *.ext\c...
@@ -22,9 +25,9 @@ au! BufRead *.prg,*.Prg,*.PRG,*.prg\c
       \| else
       \|   setf clipper
       \| endif
-au! BufNewFile *.mod\c,*.modx\c
+au! BufNewFile *.mod\c
       \  setf rapid
-au! BufRead *.mod\c,*.modx\c
+au! BufRead *.mod\c
       \  if s:IsRapid()
       \|   setf rapid
       \| elseif exists("g:filetype_mod")
@@ -38,9 +41,9 @@ au! BufRead *.mod\c,*.modx\c
       \| else
       \|   setf modsim3
       \| endif
-au! BufNewFile *.sys\c,*.sysx\c
+au! BufNewFile *.sys\c
       \  setf rapid 
-au! BufRead ,*.sys\c,*.sysx\c
+au! BufRead ,*.sys\c
       \  if s:IsRapid()
       \|   setf rapid 
       \| elseif exists("g:filetype_sys")
