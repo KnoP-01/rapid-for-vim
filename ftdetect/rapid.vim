@@ -42,7 +42,7 @@ au! BufRead *.mod\c
       \|   exe "setf " . g:filetype_mod
       \| elseif s:IsLProlog()
       \|   setf lprolog
-      \| elseif getline(nextnonblank(1)) =~ '\%(\<MODULE\s\+\w\+\s*;\|^\s*(\*\)'
+      \| elseif getline(nextnonblank(1)) =~ '\<MODULE\s\+\w\+\s*\%(\[.*]\s*\)\=;\|^\s*(\*'
       \|   setf modula2
       \| else
       \|   setf modsim3
