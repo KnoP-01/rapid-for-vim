@@ -1,1 +1,14 @@
+# Swap
+[._]*.sw[a-p]
+[._]sw[a-p]
+
+# Session
+Session.vim
+
+# Temporary
+.netrwhist
+*~
+temp_stash
+
+# Auto-generated tag files
 doc/tags
