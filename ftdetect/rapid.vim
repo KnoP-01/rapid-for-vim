@@ -34,7 +34,9 @@ au! BufRead *.prg\c
 au! BufNewFile *.mod\c
       \  setf rapid
 au! BufRead *.mod\c
-      \  if s:IsRapid()
+      \  if expand("<afile>:t") ==# 'go.mod' && !search('\c^\s*endmodule\>','cnw')
+      \|   setf gomod
+      \| elseif s:IsRapid()
       \|   setf rapid
       \| elseif exists("g:filetype_mod")
       \|   exe "setf " . g:filetype_mod
@@ -42,8 +44,6 @@ au! BufRead *.mod\c
       \|   setf lprolog
       \| elseif getline(nextnonblank(1)) =~ '\%(\<MODULE\s\+\w\+\s*;\|^\s*(\*\)'
       \|   setf modula2
-      \| elseif expand("<afile>") =~ '\<go.mod$'
-      \|   setf gomod
       \| else
       \|   setf modsim3
       \| endif
