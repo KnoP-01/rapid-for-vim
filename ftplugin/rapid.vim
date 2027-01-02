@@ -1540,6 +1540,18 @@ nnoremap <silent><buffer> <plug>RapidShowStructs          :call <SID>RapidConcea
 
 " }}} <plug> mappings
 
+if exists('*maplist')
+  let s:KnopUndoSid = str2nr(matchstr(expand('<SID>'), '\d\+'))
+  function! s:KnopUndoFtplugin() abort
+    for l:map in maplist()
+      if get(l:map, 'buffer', 0) && get(l:map, 'sid', -1) == s:KnopUndoSid
+        execute 'silent! ' . l:map.mode . 'unmap <buffer> ' . escape(l:map.lhs, ' |')
+      endif
+    endfor
+  endfunction
+  let b:undo_ftplugin = b:undo_ftplugin . "|call " . expand('<SID>') . "KnopUndoFtplugin()"
+endif
+
 " Finish {{{
 let &cpo = s:keepcpo
 unlet s:keepcpo
