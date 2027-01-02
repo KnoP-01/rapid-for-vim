@@ -2,7 +2,7 @@
 " Language: ABB Rapid Command
 " Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
 " Version: 2.2.7
-" Last Change: 31. Dec 2026
+" Last Change: 02. Jan 2027
 " Credits:
 "
 
@@ -73,7 +73,7 @@ if !exists("*<SID>RapidSetfAndCorrEOL()")
   function <SID>RapidSetfAndCorrEOL() abort
     setf rapid
     if get(g:,'rapidAutoCorrCfgLineEnd',1)
-      silent! %s/\r//
+      silent! %s/\r//e
       normal ``
     endif
   endfunction
